@@ -1,11 +1,7 @@
 
 import numpy as np 
 
-<<<<<<< HEAD
-class valors:
-=======
 class Valors:
->>>>>>> d56f9dfae05e085b6e3032eb4f6ddb99f4dbd1f8
     def __init__(self):
         self.ene = 101
         self.gamma1 = 0.51
