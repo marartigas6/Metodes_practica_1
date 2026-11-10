@@ -1,9 +1,11 @@
+import matplotlib.pyplot as plt
+import numpy as np
+
 T_c = 36.5 #canviar
 N = 101
 delta_x = 1/(N-1)
-gamma = 0.51
-t = 0
-
+llista_gamma = [0.51, 0.49, 0.25]
+t_a = 0.025
 T_t = [T_c]*N
 
 
@@ -16,11 +18,17 @@ def temperatura_en_un_delta_t(T_i, gamma):
     return T_f
 
 
-while t < 0.025:
-    T_t = temperatura_en_un_delta_t(T_t, gamma)
-    t = t + gamma*delta_x**2
+def temperatura_en_t_a(t_a,T_t, gamma):
+    t = 0
+    while t < t_a:
+        T_t = temperatura_en_un_delta_t(T_t, gamma)
+        t = t + gamma*delta_x**2
+    return T_t
 
- 
 
+x = np.linspace(0,1,N)
 
-print(T_t)
+for gamma in llista_gamma:
+    plt.plot(x,temperatura_en_t_a(t_a,T_t, gamma))
+    plt.show()
+
