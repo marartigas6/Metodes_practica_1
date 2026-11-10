@@ -11,6 +11,18 @@ llista_gamma = [1, 0.5]
 t_a = 0.025
 T_t = [T_c]*ene
 
+def temperatura_en_un_delta_t_imp(T_anterior, gamma):
+    T_i = T_anterior
+    for r in range(100):
+        T_f = [0]*ene
+        T_f[0] = T_f[ene-1] = T_c
+        for i in range(ene-2):
+            j = i + 1
+            T_f[j] = (gamma*delta_x**2 + T_i[j] + gamma*T_f[j-1] + gamma*T_i[j+1])/(2*gamma+1)      
+        T_i = T_f
+    return T_f
+
+'''
 def temperatura_en_un_delta_t_imp(T_i, gamma):
     T_f = [0]*ene
     T_f[0] = T_f[ene-1] = T_c
@@ -18,7 +30,7 @@ def temperatura_en_un_delta_t_imp(T_i, gamma):
         j = i + 1
         T_f[j] = (gamma*delta_x**2 + T_i[j] + gamma*T_f[j-1] + gamma*T_i[j+1])/(2*gamma+1)
     return T_f
-
+'''
 
 def temperatura_en_t_a_imp(t_a,T_t, gamma):
     t = 0
