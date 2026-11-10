@@ -1,6 +1,6 @@
 
 
-class valors():
+class valors:
     def __init__(self):
         c_v = 3698
         rho = 1081
