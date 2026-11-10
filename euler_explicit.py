@@ -4,7 +4,7 @@ from conversions import Valors
 from funcio_analitica import funcio_analitica_en_t
 
 val=Valors()
-T_c = val.T_c
+T_c = val.T_extrem_adim
 ene = val.ene
 delta_x = val.delta_x_adim
 llista_gamma = [0.51, 0.49, 0.25]
