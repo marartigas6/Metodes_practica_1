@@ -1,6 +1,6 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from conversions import valors
+from conversions import Valors
 from funcio_analitica import funcio_analitica_en_t
 
 T_c = 36.5 #canviar
