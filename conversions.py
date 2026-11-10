@@ -3,11 +3,11 @@ import numpy as np
 
 class Valors:
     def __init__(self):
-        self.N = 101
+        self.ene = 101
         self.gamma1 = 0.51
         self.d = 0.02
         self.T_c = 36.5+273.15
-        self.delta_x = self.d / (self.N - 1)
+        self.delta_x = self.d / (self.ene - 1)
 
         self.c_v = 3698
         self.rho = 1081
@@ -20,9 +20,9 @@ class Valors:
 
         self.x_0 = 0.02
         self.t_0 = self.x_0**2 / self.alpha
-        self.T_0 = self.p_ext * self.x_0**2 / self.k
+        self.T_zero = self.p_ext * self.x_0**2 / self.k
 
-        self.T_extrem_adim = self.T_c / self.T_0
+        self.T_extrem_adim = self.T_c / self.T_zero
         self.delta_x_adim = self.delta_x / self.x_0
         self.delta_t_adim = self.gamma1 * self.delta_x_adim**2
 
@@ -30,6 +30,6 @@ class Valors:
 val = Valors()
 
 print(val.T_c)
-print(val.T_0)
+print(val.T_zero)
 print(val.T_extrem_adim)
 print(val.p_ext)
