@@ -18,7 +18,6 @@ T_t = [T_c]*ene
 
 T_max = (80 + 273.15)/T_zero
 T_min = (50 + 273.15)/T_zero
-print(T_max, T_min)
 
 x = np.linspace(0,1,ene)
 
@@ -39,10 +38,21 @@ while trobar_T_min_i_max(T_t) == False:
 
 t_real = x_0**2*t/alpha
 
-print(f'Hem de fer servir el laser durant {t_real:.2f} segons.')
-
+#Dimensionalització de les variables normalitzades i gràfic final de la temperatura en funció de la posició
 T_en_t_a = [(T*(val.x_0**2*val.p_ext/val.k) - 273.15) for T in T_t]
 F = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t,x,T_c)]
 plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
 plt.plot(x*val.x_0, F, color='pink', linestyle='--')
 plt.show()
+
+#Errors per a cada punt x_i (en dimensions reals) respecte la solució analítica
+err_T = []
+for i in range(1,ene):
+    err_T.append(T_en_t_a[i]-F[i])
+#print(err_T)
+
+#Error en el temps que hem de fer servir el làser (delta t en dimensions reals)
+delta_t = val.delta_t_adim*x_0**2/alpha
+
+#Solució final
+print(f'Hem de fer servir el làser durant {t_real:.2f} \u00b1 {delta_t:.2f} segons.')
