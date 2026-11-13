@@ -29,8 +29,9 @@ class Valors:
 
 val = Valors()
 
-print(val.T_c)
-print(val.T_zero)
-print(val.T_extrem_adim)
-print(val.p_ext)
-print(val.delta_t_adim,val.delta_x_adim)
+#print(val.T_c)
+#print(val.T_zero)
+#print(val.T_extrem_adim)
+#print(val.p_ext)
+#print(val.delta_t_adim,val.delta_x_adim)
+#print(val.T_c/val.T_zero)
