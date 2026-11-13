@@ -47,6 +47,8 @@ def temperatura_en_t_a_imp(t_a,T_t, gamma):
 x = np.linspace(0,1,ene)
 
 for gamma in llista_gamma:
-    plt.plot(x, temperatura_en_t_a_imp(t_a,T_t,gamma), color='black', linestyle='-')
-    plt.plot(x, funcio_analitica_en_t(t_a,x,T_c), color='pink', linestyle='--')
+    T_en_t_a = [T*(val.x_0**2*val.p_ext/val.k) for T in temperatura_en_t_a_imp(t_a,T_t,gamma)]
+    F = [f*(val.x_0**2*val.p_ext/val.k) for f in funcio_analitica_en_t(t_a,x,T_c)]
+    plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
+    plt.plot(x*val.x_0, F, color='pink', linestyle='--')
     plt.show()
