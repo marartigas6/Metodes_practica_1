@@ -52,7 +52,7 @@ for i in range(1,ene):
 #print(err_T)
 
 #Error en el temps que hem de fer servir el làser (delta t en dimensions reals)
-delta_t = val.delta_t_adim*x_0**2/alpha
+delta_t = val.delta_t_adim_bo*x_0**2/alpha
 
 #Solució final
 print(f'Hem de fer servir el làser durant {t_real:.2f} \u00b1 {delta_t:.2f} segons.')

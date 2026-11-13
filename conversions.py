@@ -5,6 +5,7 @@ class Valors:
     def __init__(self):
         self.ene = 101
         self.gamma1 = 0.51
+        self.gamma_bo = 0.25
         self.d = 0.02
         self.T_c = 36.5+273.15
         self.delta_x = self.d / (self.ene - 1)
@@ -25,6 +26,7 @@ class Valors:
         self.T_extrem_adim = self.T_c / self.T_zero
         self.delta_x_adim = self.delta_x / self.x_0
         self.delta_t_adim = self.gamma1 * self.delta_x_adim**2
+        self.delta_t_adim_bo = self.gamma_bo * self.delta_x_adim**2
 
 
 val = Valors()
