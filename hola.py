@@ -2,7 +2,6 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 from conversions import Valors
-from funcio_analitica import funcio_analitica_en_t
 from euler_explicit import temperatura_en_un_delta_t
 
 
@@ -40,13 +39,17 @@ colors = plt.cm.coolwarm
 T_color_fred = 30
 T_color_calent = 55
 
-sc = ax.scatter(x_real, T_final_real[0], c=T_final_real[0], cmap = colors, norm = plt.Normalize(vmin = T_color_fred, vmax = T_color_calent), s = 40)
+linies_colors = []
+for i in range(ene):
+    linia = ax.axvline(x_real[i], color = colors(plt.Normalize(vmin = T_color_fred, vmax = T_color_calent)(T_final_real[0][i])), linewidth = 5)
+    linies_colors.append(linia)
 
-def acutalitzar_sc(i):
-    sc.set_offsets(np.column_stack((x_real, T_final_real[i])))
-    sc.set_array(T_final_real[i])
-    return sc
+def actualitzar_linies(i):
+    for j, linia in enumerate(linies_colors):
+        linia.set_color(colors(plt.Normalize(vmin = T_color_fred, vmax = T_color_calent)(T_final_real[i][j])))
+    return linies_colors
 
-ani = FuncAnimation(figura, acutalitzar_sc, frames = len(T_final_real), interval = 10, blit = False)
-ax.set_ylim(36.5,60)
+ani = FuncAnimation(figura, actualitzar_linies, frames = len(T_final_real), interval = 10, blit = True)
+ax.set_xlim(0,x_real[-1])
+ax.set_ylim(0,1)
 plt.show()
