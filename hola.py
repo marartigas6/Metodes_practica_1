@@ -49,7 +49,7 @@ def actualitzar_linies(i):
         linia.set_color(colors(plt.Normalize(vmin = T_color_fred, vmax = T_color_calent)(T_final_real[i][j])))
     return linies_colors
 
-ani = FuncAnimation(figura, actualitzar_linies, frames = len(T_final_real), interval = 10, blit = True)
+ani = FuncAnimation(figura, actualitzar_linies, frames = len(T_final_real), interval = 1, blit = True)
 ax.set_xlim(0,x_real[-1])
 ax.set_ylim(0,1)
 plt.show()
