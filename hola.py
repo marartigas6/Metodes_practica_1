@@ -14,6 +14,7 @@ gamma = 0.25
 t_a = 0.025
 T_t = [T_c]*ene
 T_zero = val.T_zero
+x_zero = val.x_0
 x = np.linspace(0,1,ene)
 
 
@@ -28,22 +29,24 @@ def temperatura_en_molts_T(t_a,T_t, gamma):
         temps.append(t)
     return T_per_cada_temps
 
-T_final = temperatura_en_molts_T(t_a,T_t, gamma)
+T_final = np.array(temperatura_en_molts_T(t_a,T_t, gamma))
+
+T_final_real = [T_zero*T-273.15  for T in T_final]
+x_real = x*x_zero
 
 figura, ax = plt.subplots()
 colors = plt.cm.coolwarm
 
-T_color_fred = (30 + 273.15)/T_zero
-T_color_calent = (85 + 273.15)/T_zero
+T_color_fred = 30
+T_color_calent = 55
 
-sc = ax.scatter(x, T_final[0], c=T_final[0], cmap = colors, norm = plt.Normalize(vmin = T_color_fred, vmax = T_color_calent), s = 40)
+sc = ax.scatter(x_real, T_final_real[0], c=T_final_real[0], cmap = colors, norm = plt.Normalize(vmin = T_color_fred, vmax = T_color_calent), s = 40)
 
 def acutalitzar_sc(i):
-    sc.set_offsets(np.column_stack((x, T_final[i])))
-    sc.set_array(T_final[i])
+    sc.set_offsets(np.column_stack((x_real, T_final_real[i])))
+    sc.set_array(T_final_real[i])
     return sc
 
-ani = FuncAnimation(figura, acutalitzar_sc, frames = len(T_final), interval = 10, blit = False)
+ani = FuncAnimation(figura, acutalitzar_sc, frames = len(T_final_real), interval = 10, blit = False)
+ax.set_ylim(36.5,60)
 plt.show()
-
-print(T_color_calent)
