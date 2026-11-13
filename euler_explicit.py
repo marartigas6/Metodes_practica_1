@@ -10,6 +10,7 @@ delta_x = val.delta_x_adim
 llista_gamma = [0.51, 0.49, 0.25]
 t_a = 0.025
 T_t = [T_c]*ene
+x = np.linspace(0,1,ene)
 
 def temperatura_en_un_delta_t(T_i, gamma):
     T_f = [0]*ene
@@ -28,7 +29,6 @@ def temperatura_en_t_a(t_a,T_t, gamma):
     return T_t
 
 
-x = np.linspace(0,1,ene)
 '''
 for gamma in llista_gamma:
     T_en_t_a = [(T*(val.x_0**2*val.p_ext/val.k) - 273.15) for T in temperatura_en_t_a(t_a,T_t,gamma)]
