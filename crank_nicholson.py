@@ -11,27 +11,22 @@ llista_gamma = [1, 0.5]
 t_a = 0.025
 T_t = [T_c]*ene
 
-def mat_A(gamma):
+def mat_M():
     M = np.zeros((ene,ene))
     for i in range(1,ene-1):
         M[i,i] = 2
         M[i,i-1] = M[i,i+1] = -1
-    A = np.identity(ene) + (gamma/2)*M
-    return A
+    return M
 
-def vect_B_CN(gamma,T_ant):
-    M = np.zeros((ene,ene))
-    for i in range(1,ene-1):
-        M[i,i] = 2
-        M[i,i-1] = M[i,i+1] = -1
+def vect_B_CN(M, gamma,T_ant):
     A = np.identity(ene) - (gamma/2)*M
     B = (gamma*delta_x**2)*np.ones(ene) + A @ T_ant
     return B
 
-def temperatura_en_un_delta_t_imp(T_ant, gamma):
+def temperatura_en_un_delta_t_imp(A,T_ant, gamma):
     T_i = T_ant
-    A = mat_A(gamma)
-    B = vect_B_CN(gamma,T_ant)
+    M = mat_M()
+    B = vect_B_CN(M, gamma,T_ant)
     for r in range(10):
         T_f = [0]*ene
         T_f[0] = T_f[ene-1] = T_c
@@ -41,10 +36,12 @@ def temperatura_en_un_delta_t_imp(T_ant, gamma):
     return T_f
 
 
-def temperatura_en_t_a_imp(t_a,T_t, gamma):
+def temperatura_en_t_a_imp(t_a, T_t, gamma):
     t = 0
+    M = mat_M()
+    A = np.identity(ene) + (gamma/2)*M
     while t < t_a:
-        T_t = temperatura_en_un_delta_t_imp(T_t, gamma)
+        T_t = temperatura_en_un_delta_t_imp(A,T_t, gamma)
         t = t + gamma*delta_x**2
     return T_t
 
