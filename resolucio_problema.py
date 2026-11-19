@@ -47,9 +47,9 @@ plt.show()
 
 #Errors per a cada punt x_i (en dimensions reals) respecte la solució analítica
 err_T = []
-for i in range(1,ene):
+for i in range(ene):
     err_T.append(T_en_t_a[i]-F[i])
-#print(err_T)
+
 
 #Error en el temps que hem de fer servir el làser (delta t en dimensions reals)
 delta_t = val.delta_t_adim_bo*x_0**2/alpha
