@@ -33,7 +33,32 @@ def temperatura_en_t_a_imp(t_a,T_t, gamma):
 
 x = np.linspace(0,1,ene)
 
+errors_tot = []
+
 for gamma in llista_gamma:
-    plt.plot(x, temperatura_en_t_a_imp(t_a,T_t,gamma), color='black', linestyle='-')
-    plt.plot(x, funcio_analitica_en_t(t_a,x,T_c), color='pink', linestyle='--')
+    numerica = temperatura_en_t_a_imp(t_a,T_t,gamma)
+    analitica = funcio_analitica_en_t(t_a,x,T_c)
+    plt.plot(x, numerica, color='black', linestyle='-')
+    plt.plot(x, analitica, color='pink', linestyle='--')
     plt.show()
+
+    errors = []
+    for i in range(ene):
+        errors.append(numerica[i]-analitica[i])
+    errors_tot.append(errors)
+
+err1 = errors_tot[0]
+err2 = errors_tot[1]
+
+plt.plot(x*val.x_0, err1, color='orange')
+plt.title("Error gamma 1")
+plt.show()
+
+plt.plot(x*val.x_0, err2, color='blue')
+plt.title("Error gamma 0.5")
+plt.show()
+
+plt.plot(x*val.x_0, err1, color='orange')
+plt.plot(x*val.x_0, err2, color='blue')
+plt.title("Error gammes 1 (taronja) i 0.5 (blau)")
+plt.show()
