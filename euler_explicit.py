@@ -46,5 +46,14 @@ err49 = errors_tot[1]
 err25 = errors_tot[2]
 
 plt.plot(x*val.x_0, err49, color='orange')
+plt.title("Error gamma 0.49")
+plt.show()
+
 plt.plot(x*val.x_0, err25, color='blue')
+plt.title("Error gamma 0.25")
+plt.show()
+
+plt.plot(x*val.x_0, err49, color='orange')
+plt.plot(x*val.x_0, err25, color='blue')
+plt.title("Error gammes 0.49 (taronja) i 0.25 (blau)")
 plt.show()
