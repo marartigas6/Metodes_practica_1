@@ -28,14 +28,23 @@ def temperatura_en_t_a(t_a,T_t, gamma):
         t = t + gamma*delta_x**2
     return T_t
 
+errors_tot = []
 
-'''
 for gamma in llista_gamma:
     T_en_t_a = [(T*(val.x_0**2*val.p_ext/val.k) - 273.15) for T in temperatura_en_t_a(t_a,T_t,gamma)]
-    print(T_en_t_a)
     F = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
-    plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
-    plt.plot(x*val.x_0, F, color='pink', linestyle='--')
-    plt.show()
+    errors = []
+    for i in range(ene):
+        errors.append(T_en_t_a[i]-F[i])
+    errors_tot.append(errors)
+    #plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
+    #plt.plot(x*val.x_0, F, color='pink', linestyle='--')
+    #plt.show()
 
-'''
+err51 = errors_tot[0]
+err49 = errors_tot[1]
+err25 = errors_tot[2]
+
+plt.plot(x*val.x_0, err49, color='orange')
+plt.plot(x*val.x_0, err25, color='blue')
+plt.show()
