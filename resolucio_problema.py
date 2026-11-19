@@ -49,7 +49,9 @@ plt.show()
 err_T = []
 for i in range(ene):
     err_T.append(T_en_t_a[i]-F[i])
-
+plt.plot(x*val.x_0, err_T)
+plt.title("Error en funció de la posició")
+plt.show()
 
 #Error en el temps que hem de fer servir el làser (delta t en dimensions reals)
 delta_t = val.delta_t_adim_bo*x_0**2/alpha
