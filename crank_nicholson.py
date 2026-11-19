@@ -48,9 +48,31 @@ def temperatura_en_t_a_imp(t_a, T_t, gamma):
 
 x = np.linspace(0,1,ene)
 
+errors_tot = []
+
 for gamma in llista_gamma:
-    T_en_t_a = [T*(val.x_0**2*val.p_ext/val.k) for T in temperatura_en_t_a_imp(t_a,T_t,gamma)]
-    F = [f*(val.x_0**2*val.p_ext/val.k) for f in funcio_analitica_en_t(t_a,x,T_c)]
+    T_en_t_a = [(T*(val.x_0**2*val.p_ext/val.k)-273.15) for T in temperatura_en_t_a_imp(t_a,T_t,gamma)]
+    F = [(f*(val.x_0**2*val.p_ext/val.k)-273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
     plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
     plt.plot(x*val.x_0, F, color='pink', linestyle='--')
     plt.show()
+    errors = []
+    for i in range(ene):
+        errors.append(T_en_t_a[i]-F[i])
+    errors_tot.append(errors)
+
+err1 = errors_tot[0]
+err2 = errors_tot[1]
+
+plt.plot(x*val.x_0, err1, color='orange')
+plt.title("Error gamma = 1")
+plt.show()
+
+plt.plot(x*val.x_0, err2, color='blue')
+plt.title("Error gamma = 0.5")
+plt.show()
+
+plt.plot(x*val.x_0, err1, color='orange')
+plt.plot(x*val.x_0, err2, color='blue')
+plt.title("Error gammes 1 (taronja) i 0.5 (blau)")
+plt.show()
