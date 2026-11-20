@@ -36,9 +36,9 @@ for gamma in llista_gamma:
     for i in range(ene):
         errors.append(np.abs(T_en_t_a[i]-F[i]))
     errors_tot.append(errors)
-    #plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
-    #plt.plot(x*val.x_0, F, color='pink', linestyle='--')
-    #plt.show()
+    plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
+    plt.plot(x*val.x_0, F, color='pink', linestyle='--')
+    plt.show()
 
 err51 = errors_tot[0]
 err49 = errors_tot[1]
