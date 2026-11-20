@@ -44,7 +44,7 @@ for gamma in llista_gamma:
 
     errors = []
     for i in range(ene):
-        errors.append(numerica[i]-analitica[i])
+        errors.append(np.abs(numerica[i]-analitica[i]))
     errors_tot.append(errors)
 
 err1 = errors_tot[0]

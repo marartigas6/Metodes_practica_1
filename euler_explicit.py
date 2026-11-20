@@ -35,7 +35,7 @@ for gamma in llista_gamma:
     F = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
     errors = []
     for i in range(ene):
-        errors.append(T_en_t_a[i]-F[i])
+        errors.append(np.abs(T_en_t_a[i]-F[i]))
     errors_tot.append(errors)
     #plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
     #plt.plot(x*val.x_0, F, color='pink', linestyle='--')
