@@ -58,7 +58,7 @@ for gamma in llista_gamma:
     plt.show()
     errors = []
     for i in range(ene):
-        errors.append(T_en_t_a[i]-F[i])
+        errors.append(np.abs(T_en_t_a[i]-F[i]))
     errors_tot.append(errors)
 
 err1 = errors_tot[0]
