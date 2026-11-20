@@ -4,7 +4,7 @@ def funcio_analitica_en_t(t,x_list,T_c):
     T_list = []
     for x in x_list:
         suma = 0
-        for i in range(1, 100):
+        for i in range(1, 1000):
             terme_1 = (1-(-1)**i)/i
             terme_2 = (1-np.exp(-t*(np.pi*i)**2))/((np.pi*i)**2)
             terme_3 = np.sin(np.pi*i*x)
