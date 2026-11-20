@@ -22,10 +22,9 @@ def temperatura_en_un_delta_t(T_i, gamma):
 
 
 def temperatura_en_t_a(t_a,T_t, gamma):
-    t = 0
-    while t < t_a:
+    n_passos = round(t_a/(gamma*delta_x**2))
+    for i in range(n_passos):
         T_t = temperatura_en_un_delta_t(T_t, gamma)
-        t = t + gamma*delta_x**2
     return T_t
 
 errors_tot = []

@@ -27,22 +27,22 @@ def temperatura_en_un_delta_t_imp(A,T_ant, gamma):
     T_i = T_ant
     M = mat_M()
     B = vect_B_CN(M, gamma,T_ant)
-    for r in range(10):
+    for r in range(30):
         T_f = [0]*ene
         T_f[0] = T_f[ene-1] = T_c
         for i in range(1,ene-1):
             T_f[i] = (B[i] - sum(A[i,:i]*T_f[:i]) - sum(A[i,i+1:]*T_i[i+1:]))/A[i,i]
+        dif_T = T_f - T_i #falta canviar el "for r in range(30):" per un "while dif_T > valor (preguntar)"
         T_i = T_f
     return T_f
 
 
 def temperatura_en_t_a_imp(t_a, T_t, gamma):
-    t = 0
     M = mat_M()
     A = np.identity(ene) + (gamma/2)*M
-    while t < t_a:
+    n_passos = round(t_a/(gamma*delta_x**2))
+    for i in range(n_passos):
         T_t = temperatura_en_un_delta_t_imp(A,T_t, gamma)
-        t = t + gamma*delta_x**2
     return T_t
 
 
