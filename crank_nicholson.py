@@ -32,7 +32,7 @@ def temperatura_en_un_delta_t_imp(A,T_ant, gamma):
         T_f[0] = T_f[ene-1] = T_c
         for i in range(1,ene-1):
             T_f[i] = (B[i] - sum(A[i,:i]*T_f[:i]) - sum(A[i,i+1:]*T_i[i+1:]))/A[i,i]
-        dif_T = T_f - T_i #falta canviar el "for r in range(30):" per un "while dif_T > valor (preguntar)"
+        #dif_T = T_f - T_i : falta canviar el "for r in range(30):" per un "while dif_T > valor (preguntar)"
         T_i = T_f
     return T_f
 
@@ -53,9 +53,11 @@ errors_tot = []
 for gamma in llista_gamma:
     T_en_t_a = [(T*(val.x_0**2*val.p_ext/val.k)-273.15) for T in temperatura_en_t_a_imp(t_a,T_t,gamma)]
     F = [(f*(val.x_0**2*val.p_ext/val.k)-273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
+    '''
     plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
     plt.plot(x*val.x_0, F, color='pink', linestyle='--')
     plt.show()
+    '''
     errors = []
     for i in range(ene):
         errors.append(np.abs(T_en_t_a[i]-F[i]))
