@@ -35,6 +35,8 @@ x = np.linspace(0,1,ene)
 errors_tot = []
 
 for gamma in llista_gamma:
+    dt_adim = gamma*delta_x**2
+    print("Gamma=",gamma, ": dx (dimensions) =",delta_x*val.x_0, ", dt (dimensions) =",dt_adim*val.t_0)
     numerica = [(T*(val.x_0**2*val.p_ext/val.k) - 273.15) for T in temperatura_en_t_a_imp(t_a,T_t,gamma)]
     analitica = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
     '''
