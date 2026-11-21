@@ -22,39 +22,38 @@ def temperatura_en_un_delta_t(T_i, gamma):
 
 
 def temperatura_en_t_a(t_a,T_t, gamma):
-    t = 0
-    while t < t_a:
+    n_passos = round(t_a/(gamma*delta_x**2))
+    for i in range(n_passos):
         T_t = temperatura_en_un_delta_t(T_t, gamma)
-        t = t + gamma*delta_x**2
     return T_t
 
 errors_tot = []
 
 for gamma in llista_gamma:
+    dt_adim = gamma*delta_x**2
+    print("Gamma=",gamma, ": dx (dimensions) =",delta_x*val.x_0, ", dt (dimensions) =",dt_adim*val.t_0)
     T_en_t_a = [(T*(val.x_0**2*val.p_ext/val.k) - 273.15) for T in temperatura_en_t_a(t_a,T_t,gamma)]
     F = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
     errors = []
     for i in range(ene):
         errors.append(np.abs(T_en_t_a[i]-F[i]))
     errors_tot.append(errors)
-    #plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
-    #plt.plot(x*val.x_0, F, color='pink', linestyle='--')
-    #plt.show()
+    '''
+    plt.plot(x*val.x_0, T_en_t_a, color='black', linestyle='-')
+    plt.plot(x*val.x_0, F, color='pink', linestyle='--')
+    plt.show()
+    '''
 
-err51 = errors_tot[0]
-err49 = errors_tot[1]
-err25 = errors_tot[2]
+err_exp_51 = errors_tot[0]
+err_exp_49 = errors_tot[1]
+err_exp_25 = errors_tot[2]
 
-
-plt.plot(x*val.x_0, err49, color='orange')
+'''
+plt.plot(x*val.x_0, err_exp_49, color='orange')
 plt.title("Error gamma 0.49")
 plt.show()
 
-plt.plot(x*val.x_0, err25, color='blue')
+plt.plot(x*val.x_0, err_exp_25, color='blue')
 plt.title("Error gamma 0.25")
 plt.show()
-
-plt.plot(x*val.x_0, err49, color='orange')
-plt.plot(x*val.x_0, err25, color='blue')
-plt.title("Error gammes 0.49 (taronja) i 0.25 (blau)")
-plt.show()
+'''

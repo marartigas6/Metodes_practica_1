@@ -31,6 +31,8 @@ class Valors:
 
 val = Valors()
 
+#print(val.t_0,val.t_0*0.025)
+#print(val.T_zero,val.t_0,val.x_0)
 #print(val.T_c)
 #print(val.T_zero)
 #print(val.T_extrem_adim)
