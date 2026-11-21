@@ -44,7 +44,7 @@ err_exp_51 = errors_tot[0]
 err_exp_49 = errors_tot[1]
 err_exp_25 = errors_tot[2]
 
-
+'''
 plt.plot(x*val.x_0, err_exp_49, color='orange')
 plt.title("Error gamma 0.49")
 plt.show()
@@ -52,3 +52,4 @@ plt.show()
 plt.plot(x*val.x_0, err_exp_25, color='blue')
 plt.title("Error gamma 0.25")
 plt.show()
+'''

@@ -13,8 +13,7 @@ plt.plot(x*val.x_0, err_exp_49, color='red', linestyle='--', label='Explícit 0.
 plt.plot(x*val.x_0, err_exp_25, color='orange', linestyle='--', label='Explícit 0.25')
 plt.plot(x*val.x_0, err_imp_1, color='purple', linestyle='--', label='Implícit 1')
 plt.plot(x*val.x_0, err_imp_05, color='blue', linestyle='--', label='Implícit 0.5')
-plt.plot(x*val.x_0, err_crank_1, color='green', linestyle='--', label='Crank 1')
-plt.plot(x*val.x_0, err_crank_05, color='yellow', linestyle='--', label='Crank 0.5')
+
 plt.title("Error numèric en la temperatura per cada mètode en funció de la posició")
 plt.xlabel('Temperatura (ºC)')
 plt.ylabel('Posició (m)')

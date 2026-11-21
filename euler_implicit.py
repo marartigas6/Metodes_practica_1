@@ -49,7 +49,7 @@ for gamma in llista_gamma:
 err_imp_1 = errors_tot[0]
 err_imp_05 = errors_tot[1]
 
-'''
+
 plt.plot(x*val.x_0, err_imp_1, color='orange')
 plt.title("Error gamma 1")
 plt.show()
@@ -57,4 +57,3 @@ plt.show()
 plt.plot(x*val.x_0, err_imp_05, color='blue')
 plt.title("Error gamma 0.5")
 plt.show()
-'''
