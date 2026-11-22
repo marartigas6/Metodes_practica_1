@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
 from matplotlib.animation import FuncAnimation
 from conversions import Valors
-from euler_explicit import temperatura_en_un_delta_t
+from definicions import temperatura_en_un_delta_t_euler_explicit
 
 
 val=Valors()
@@ -23,7 +23,7 @@ def temperatura_en_molts_T(t_a,T_t, gamma):
     temps = [0]
     t = 0
     while t < t_a:
-        T_t = temperatura_en_un_delta_t(T_t, gamma)
+        T_t = temperatura_en_un_delta_t_euler_explicit(T_c, T_t, gamma, ene, delta_x)
         t = t + gamma*delta_x**2
         T_per_cada_temps.append(T_t.copy())
         temps.append(t)

@@ -13,3 +13,13 @@ def funcio_analitica_en_t(t,x_list,T_c):
         T_list.append(T_f)
     return T_list
 
+
+def temperatura_en_un_delta_t_euler_explicit(T_c, T_i, gamma, ene, delta_x):
+    T_f = [0]*ene
+    T_f[0] = T_f[ene-1] = T_c
+    for i in range(ene-2):
+        j=i+1
+        T_f[j] = T_i[j] + gamma*(T_i[j-1]-2*T_i[j]+T_i[j+1]) + gamma*delta_x**2
+    return T_f
+
+

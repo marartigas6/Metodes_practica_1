@@ -1,9 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from conversions import Valors
-from funcio_analitica import funcio_analitica_en_t
-from euler_explicit import temperatura_en_un_delta_t
-
+from definicions import funcio_analitica_en_t, temperatura_en_un_delta_t_euler_explicit
 
 val=Valors()
 T_c = val.T_extrem_adim
@@ -33,7 +31,7 @@ def trobar_T_min_i_max(T):
 
 t = 0
 while trobar_T_min_i_max(T_t) == False:
-    T_t = temperatura_en_un_delta_t(T_t, gamma)
+    T_t = temperatura_en_un_delta_t_euler_explicit(T_c, T_t, gamma, ene, delta_x)
     t = t + gamma*delta_x**2
 
 t_real = x_0**2*t/alpha

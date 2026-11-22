@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from conversions import Valors
-from funcio_analitica import funcio_analitica_en_t
+from definicions import funcio_analitica_en_t
 
 val=Valors()
 T_c = val.T_extrem_adim
@@ -63,15 +63,14 @@ for gamma in llista_gamma:
         errors.append(np.abs(T_en_t_a[i]-F[i]))
     errors_tot.append(errors)
 
-err_crank_1 = errors_tot[0]
-err_crank_05 = errors_tot[1]
 
-'''
-plt.plot(x*val.x_0, err_crank_1, color='orange')
+np.save("errors_crank_nicholson.npy", np.array(errors_tot))
+
+
+plt.plot(x*val.x_0, errors_tot[0], color='orange')
 plt.title("Error gamma = 1")
 plt.show()
 
-plt.plot(x*val.x_0, err_crank_05, color='blue')
+plt.plot(x*val.x_0, errors_tot[1], color='blue')
 plt.title("Error gamma = 0.5")
 plt.show()
-'''

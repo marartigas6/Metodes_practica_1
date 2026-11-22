@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from conversions import Valors
-from funcio_analitica import funcio_analitica_en_t
+from definicions import funcio_analitica_en_t
 
 val=Valors()
 T_c = val.T_extrem_adim
