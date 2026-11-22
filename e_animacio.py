@@ -2,8 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
 from matplotlib.animation import FuncAnimation
-from conversions import Valors
-from definicions import temperatura_en_un_delta_t_euler_explicit
+from a_conversions import Valors
+from a_definicions import temperatura_en_un_delta_t_euler_explicit
 
 
 val=Valors()
