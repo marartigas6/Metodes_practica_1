@@ -60,3 +60,7 @@ plt.legend(frameon = True)
 plt.xlabel('Posició (m)')
 plt.ylabel('Temperatura (ºC)')
 plt.show()
+
+print("Euler explícit. Errors màxims per a: Gamma 0.49: ",np.max(err_exp_49), ", Gamma 0.25: ",np.max(err_exp_25))
+print("Euler implícit. Errors màxims per a: Gamma 1: ",np.max(err_imp_1), ", Gamma 0.5: ",np.max(err_imp_05))
+print("Crank Nicholson. Errors màxims per a: Gamma 1: ",np.max(err_crank_1), ", Gamma 0.5: ",np.max(err_crank_05))

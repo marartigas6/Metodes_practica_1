@@ -31,8 +31,8 @@ for gamma in llista_gamma:
     analitica = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
     
     print(f'Temperatura a T_a per a gamma = {gamma}')
-    plt.plot(x*val.x_0, numerica, color='black', linestyle='-', label = 'solució numèrica' )
-    plt.plot(x*val.x_0, analitica, color='pink', linestyle='--', label = 'solució analítica')
+    plt.plot(x*val.x_0, numerica, color='sandybrown', linestyle='-', label = 'solució numèrica' )
+    plt.plot(x*val.x_0, analitica, color='black', linestyle=(0,(5,10)), label = 'solució analítica')
     plt.grid(False)
     plt.tick_params(axis ='both', direction = 'in', top = True, right = 'True')
     plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
