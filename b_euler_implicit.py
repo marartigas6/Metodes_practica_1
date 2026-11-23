@@ -3,7 +3,7 @@ import numpy as np
 from a_conversions import Valors
 from a_definicions import funcio_analitica_en_t
 
-# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors
+# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors.
 val=Valors()
 T_c = val.T_extrem_adim
 T_zero = val.T_zero
@@ -15,7 +15,7 @@ T_t = [T_c]*ene
 x = np.linspace(0,1,ene)
 errors_adim = []
 
-# Definim la matriu A del sistema a resoldre (AT = B)
+# Definim la matriu A del sistema a resoldre (AT = B).
 def mat_A(gamma):
     M = np.zeros((ene,ene))
     for i in range(1,ene-1):

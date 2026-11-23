@@ -3,7 +3,7 @@ import numpy as np
 from a_conversions import Valors
 from a_definicions import funcio_analitica_en_t, temperatura_en_un_delta_t_euler_explicit
 
-# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors
+# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors.
 val=Valors()
 T_c = val.T_extrem_adim
 T_zero = val.T_zero

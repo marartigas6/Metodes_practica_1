@@ -1,4 +1,4 @@
-#definim els valors físics del problema necessaris per a la resolució, en forma d'una classe
+# Definim els valors físics del problema necessaris per a la resolució, en forma d'una classe.
 
 class Valors:
     def __init__(self):

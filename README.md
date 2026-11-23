@@ -1,7 +1,7 @@
 Instruccions per a usar el repositori:
 
 - Paquets necessaris:
-Per a usar els codis és necessari tenir instalat numpy i matplotlib.pyplot. Si es vol compilar el codi que fa la animació, és necessita també matplotlib.cm i matplotlib.animation.
+Per a usar els codis és necessari tenir instalat numpy i matplotlib.pyplot. Si es vol compilar el codi que fa la animació, es necessita també matplotlib.cm i matplotlib.animation.
 
 - Arxius previs:
 Els arxius previs (amb el index 'a') contenen classes i funcions que s'usen a varis dels arxius posteriors. 

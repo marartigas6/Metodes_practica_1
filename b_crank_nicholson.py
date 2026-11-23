@@ -3,7 +3,7 @@ import numpy as np
 from a_conversions import Valors
 from a_definicions import funcio_analitica_en_t
 
-# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors
+# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors.
 val=Valors()
 T_c = val.T_extrem_adim
 T_zero = val.T_zero
@@ -32,7 +32,7 @@ def vect_B_CN(M, gamma,T_ant):
 # Definim la funció que troba la temperatura a un temps, a apartir de la temperatura al temps anterior
 # Per a trobar-la, resolem el sistema per Gauss Siedel. Agafem com a aproximació inicial la temperatura al temps anterior i 
 # apliquem fins que l'error absolut màxim sigui menor a 10**(-15)
-# (s'ha vist que per aquest ordre, l'error es menypreable en comparació a els errors provocats pels propis metodes.)
+# (s'ha vist que per aquest ordre, l'error es menypreable en comparació a els errors provocats pels propis metodes).
 def temperatura_en_un_delta_t_cn(A, M, T_ant, gamma):
     T_i = T_ant
     B = vect_B_CN(M, gamma,T_ant)
