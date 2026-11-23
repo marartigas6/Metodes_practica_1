@@ -27,7 +27,7 @@ def temperatura_en_un_delta_t_imp(T_ant, gamma):
     T_i = T_ant
     A = mat_A(gamma)
     B = vect_B(gamma,T_ant)
-    for r in range(10):
+    for r in range(30):
         T_f = [0]*ene
         T_f[0] = T_f[ene-1] = T_c
         for i in range(1,ene-1):
