@@ -36,7 +36,7 @@ for gamma in llista_gamma:
     
     print(f'Temperatura a T_a per a gamma = {gamma}')
     plt.plot(x*val.x_0, numerica, color='sandybrown', linestyle='-', label = 'solució numèrica' )
-    plt.plot(x*val.x_0, analitica, color='black', linestyle=(0,(5,10)), label = 'solució analítica')
+    plt.plot(x*val.x_0, analitica, color='black', linestyle='--', label = 'solució analítica')
     plt.grid(False)
     plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
     plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))

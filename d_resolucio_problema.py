@@ -59,7 +59,7 @@ error_sol = []
 for i in range(ene):
     error_sol.append(np.abs(numerica[i]-analitica[i]))
 
-plt.plot(x*val.x_0, error_sol)
+plt.plot(x*val.x_0, error_sol, color = 'black')
 plt.grid(False)
 plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
 plt.ticklabel_format(axis = 'both', style='sci', scilimits=(0, 0))
