@@ -46,7 +46,7 @@ plt.axhline(50, color = 'purple', label = 'Temperatura = 50 ºC')
 plt.axvline(0.375*x_0, color = 'grey', label = 'canvi de zona')
 plt.axvline(0.625*x_0, color = 'grey')
 plt.grid(False)
-plt.tick_params(axis ='both', direction = 'in')
+plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
 plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
 plt.legend(frameon = True)
 plt.xlabel('Posició (m)')
@@ -55,21 +55,22 @@ plt.show()
 
 #Errors per a cada punt x_i (en dimensions reals) respecte la solució analítica
 print("Error en funció de la posició")
-err_T = []
+error_sol = []
 for i in range(ene):
-    err_T.append(numerica[i]-analitica[i])
-plt.plot(x*val.x_0, err_T)
+    error_sol.append(np.abs(numerica[i]-analitica[i]))
+
+plt.plot(x*val.x_0, error_sol)
 plt.grid(False)
-plt.tick_params(axis ='both', direction = 'in')
-plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
+plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
+plt.ticklabel_format(axis = 'both', style='sci', scilimits=(0, 0))
 plt.xlabel('Posició (m)')
-plt.ylabel('Temperatura (ºC)')
+plt.ylabel('Error absolut (ºC)')
 plt.show()
+
+np.save("temps_optim_adimensional.npy", t)
 
 #Error en el temps que hem de fer servir el làser (delta t en dimensions reals)
 delta_t = val.delta_t_adim_bo*x_0**2/alpha
-
-np.save("temps_optim_adimensional.npy", t)
 
 #Solució final
 print(f'Hem de fer servir el làser durant {t_real:.2f} \u00b1 {delta_t:.2f} segons.')

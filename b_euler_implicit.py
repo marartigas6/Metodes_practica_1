@@ -5,6 +5,7 @@ from a_definicions import funcio_analitica_en_t
 
 val=Valors()
 T_c = val.T_extrem_adim
+T_zero = val.T_zero
 ene = val.ene
 delta_x = val.delta_x_adim
 llista_gamma = [1, 0.5]
@@ -46,15 +47,16 @@ def temperatura_en_t_a_imp(t_a,T_t, gamma):
 
 
 x = np.linspace(0,1,ene)
-
-errors_tot = []
+errors_adim = []
+analitica_adim = funcio_analitica_en_t(t_a,x,T_c)
+analitica = [(f*T_zero - 273.15) for f in analitica_adim]
 
 for gamma in llista_gamma:
     dt_adim = gamma*delta_x**2
     print("Gamma=",gamma, ": dx (dimensions) =",delta_x*val.x_0, ", dt (dimensions) =",dt_adim*val.t_0)
 
-    numerica = [(T*(val.x_0**2*val.p_ext/val.k) - 273.15) for T in temperatura_en_t_a_imp(t_a,T_t,gamma)]
-    analitica = [(f*(val.x_0**2*val.p_ext/val.k) - 273.15) for f in funcio_analitica_en_t(t_a,x,T_c)]
+    numerica_adim = temperatura_en_t_a_imp(t_a,T_t,gamma)
+    numerica = [(T*T_zero - 273.15) for T in numerica_adim]
 
     print(f'Temperatura a T_a per a gamma = {gamma}')
     plt.plot(x*val.x_0, numerica, color='black', linestyle='-', label = 'solució numèrica' )
@@ -67,20 +69,23 @@ for gamma in llista_gamma:
     plt.ylabel('Temperatura (ºC)')
     plt.show()
 
-    errors = []
+    errors_gamma_adim = []
     for i in range(ene):
-        errors.append(np.abs(numerica[i]-analitica[i]))
-    errors_tot.append(errors)
+        errors_gamma_adim.append(np.abs(numerica_adim[i]-analitica_adim[i]))
+    errors_gamma = [error*T_zero for error in errors_gamma_adim]   
+    errors_adim.append(errors_gamma_adim)
+
+   
 
     print(f'Error per a gamma = {gamma}')
-    plt.plot(x*val.x_0, errors, color='black', linestyle='-')
+    plt.plot(x*val.x_0, errors_gamma, color='black', linestyle='-')
     plt.grid(False)
     plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
     plt.ticklabel_format(axis = 'both', style='sci', scilimits=(0, 0))
     plt.xlabel('Posició (m)')
-    plt.ylabel('Temperatura (ºC)')
+    plt.ylabel('Error absolut (ºC)')
     plt.show()
 
 
-np.save("errors_euler_implicit.npy", np.array(errors_tot))
+np.save("errors_euler_implicit.npy", np.array(errors_adim))
 

@@ -47,16 +47,18 @@ for i in range(ene):
 
 linia1 = ax.axvline(0.375*x_0, color='grey', linewidth=2, label = 'canvi de zona')
 linia2 = ax.axvline(0.635*x_0, color='grey', linewidth=2)
+llegenda = ax.legend(handles=[linia1], loc='upper right', framealpha=1)
+llegenda.set_zorder(10)
 
 sm = ScalarMappable(cmap=colors, norm=plt.Normalize(vmin=T_color_fred, vmax=T_color_calent))
 figura.colorbar(sm, ax=ax, label='Temperatura (°C)')
 def actualitzar_linies(i):
     for j, linia in enumerate(linies_colors):
         linia.set_color(colors(plt.Normalize(vmin = T_color_fred, vmax = T_color_calent)(T_final_real[i][j])))
-    return linies_colors + [linia1, linia2]
+    return linies_colors + [linia1, linia2, llegenda]
 
 ani = FuncAnimation(figura, actualitzar_linies, frames = len(T_final_real), interval = 1, blit = True)
-ax.legend(handles=[linia1], loc='upper right')
+
 ax.set_xlim(0,x_real[-1])
 ax.set_ylim(0,1)
 plt.show()
