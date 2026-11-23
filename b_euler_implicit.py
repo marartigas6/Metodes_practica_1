@@ -27,11 +27,13 @@ def temperatura_en_un_delta_t_imp(T_ant, gamma):
     T_i = T_ant
     A = mat_A(gamma)
     B = vect_B(gamma,T_ant)
-    for r in range(30):
+    error_max = 1
+    while error_max > 10**(-10):
         T_f = [0]*ene
         T_f[0] = T_f[ene-1] = T_c
         for i in range(1,ene-1):
             T_f[i] = (B[i] - sum(A[i,:i]*T_f[:i]) - sum(A[i,i+1:]*T_i[i+1:]))/A[i,i]
+        error_max =np.max(np.abs(np.array(T_f) - np.array(T_i)))
         T_i = T_f
     return T_f
 
@@ -58,7 +60,7 @@ for gamma in llista_gamma:
     plt.plot(x*val.x_0, numerica, color='black', linestyle='-', label = 'solució numèrica' )
     plt.plot(x*val.x_0, analitica, color='pink', linestyle='--', label = 'solució analítica')
     plt.grid(False)
-    plt.tick_params(axis ='both', direction = 'in')
+    plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
     plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
     plt.legend(frameon = True)
     plt.xlabel('Posició (m)')
@@ -73,7 +75,7 @@ for gamma in llista_gamma:
     print(f'Error per a gamma = {gamma}')
     plt.plot(x*val.x_0, errors, color='black', linestyle='-')
     plt.grid(False)
-    plt.tick_params(axis ='both', direction = 'in')
+    plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
     plt.ticklabel_format(axis = 'both', style='sci', scilimits=(0, 0))
     plt.xlabel('Posició (m)')
     plt.ylabel('Temperatura (ºC)')
