@@ -1,0 +1,62 @@
+import matplotlib.pyplot as plt
+import numpy as np
+from a_conversions import Valors
+val=Valors()
+
+ene = val.ene
+x = np.linspace(0,1,ene)
+
+errors_exp = np.load("errors_euler_explicit.npy")
+err_exp_49, err_exp_25 = errors_exp
+errors_impl = np.load("errors_euler_implicit.npy")
+err_imp_1, err_imp_05 = errors_impl
+errors_crank = np.load("errors_crank_nicholson.npy")
+err_crank_1, err_crank_05 = errors_crank
+
+print('Error numèric Euler Explicit')
+plt.plot(x, err_exp_49, color='red', linestyle='--', label='Explícit 0.49')
+plt.plot(x, err_exp_25, color='orange', linestyle='--', label='Explícit 0.25')
+plt.grid(False)
+plt.tick_params(axis ='both', direction = 'in')
+plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
+plt.legend(frameon = True)
+plt.xlabel('Posició (m)')
+plt.ylabel('Temperatura (ºC)')
+plt.show()
+
+print("Error numèric Euler Implícit")
+plt.plot(x*val.x_0, err_imp_1, color='purple', linestyle='--', label='Implícit 1')
+plt.plot(x*val.x_0, err_imp_05, color='blue', linestyle='--', label='Implícit 0.5')
+plt.grid(False)
+plt.tick_params(axis ='both', direction = 'in')
+plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
+plt.legend(frameon = True)
+plt.xlabel('Posició (m)')
+plt.ylabel('Temperatura (ºC)')
+plt.show()
+
+print("Error numèric Crank Nicholson")
+plt.plot(x*val.x_0, err_crank_1, color='green', linestyle='--', label='Crank 1')
+plt.plot(x*val.x_0, err_crank_05, color='yellow', linestyle='--', label='Crank 0.5')
+plt.grid(False)
+plt.tick_params(axis ='both', direction = 'in')
+plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
+plt.legend(frameon = True)
+plt.xlabel('Posició (m)')
+plt.ylabel('Temperatura (ºC)')
+plt.show()
+
+print("Error numèric en la temperatura per cada mètode en funció de la posició")
+plt.plot(x*val.x_0, err_exp_49, color='red', linestyle='--', label='Explícit 0.49')
+plt.plot(x*val.x_0, err_exp_25, color='orange', linestyle='--', label='Explícit 0.25')
+plt.plot(x*val.x_0, err_imp_1, color='purple', linestyle='--', label='Implícit 1')
+plt.plot(x*val.x_0, err_imp_05, color='blue', linestyle='--', label='Implícit 0.5')
+plt.plot(x*val.x_0, err_crank_1, color='green', linestyle='--', label='Crank 1')
+plt.plot(x*val.x_0, err_crank_05, color='yellow', linestyle='--', label='Crank 0.5')
+plt.grid(False)
+plt.tick_params(axis ='both', direction = 'in')
+plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
+plt.legend(frameon = True)
+plt.xlabel('Posició (m)')
+plt.ylabel('Temperatura (ºC)')
+plt.show()
