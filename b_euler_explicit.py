@@ -3,7 +3,7 @@ import numpy as np
 from a_conversions import Valors
 from a_definicions import funcio_analitica_en_t, temperatura_en_un_delta_t_euler_explicit
 
-
+# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors
 val=Valors()
 T_c = val.T_extrem_adim
 T_zero = val.T_zero
@@ -13,16 +13,16 @@ llista_gamma = [0.51, 0.49, 0.25]
 t_a = 0.025
 T_t = [T_c]*ene
 x = np.linspace(0,1,ene)
+errors_adim = []
 
-
+# Apliquem la funció temperatura_en_un_delta_t_euler_explicit de definicions fins a arribar al temps t_a.
 def temperatura_en_t_a_exp(t_a,T_t, gamma):
     n_passos = round(t_a/(gamma*delta_x**2))
     for i in range(n_passos):
         T_t = temperatura_en_un_delta_t_euler_explicit(T_c, T_t, gamma, ene, delta_x)
     return T_t
 
-
-errors_adim = []
+# Per a cada gamma, fem una gràfica de comparació de la funció analitica i la aproximada.
 analitica_adim = funcio_analitica_en_t(t_a,x,T_c)
 analitica = [(f*T_zero - 273.15) for f in analitica_adim]
 
@@ -44,7 +44,8 @@ for gamma in llista_gamma:
     plt.xlabel('Posició (m)')
     plt.ylabel('Temperatura (ºC)')
     plt.show()
-
+ 
+    # Per a les gammes per les quals el metode convergeix, calculem els errors absoluts i en fem una gràfica.
     if gamma < 0.5:
         errors_gamma_adim = []
         for i in range(ene):
@@ -61,7 +62,7 @@ for gamma in llista_gamma:
         plt.ylabel('Error absolut (ºC)')
         plt.show()
 
-        
+# Guardem els errors adimensionals a un fitxer .npy per a usar-los a la comparació d'errors.
 np.save("errors_euler_explicit.npy", np.array(errors_adim))
 
 

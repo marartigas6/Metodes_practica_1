@@ -1,5 +1,7 @@
 import numpy as np
 
+# Definim la funció que troba analiticament la relació entre la temperatura i la posició gràcies a una serie de fourier.
+# Idealment la serie hauria de tenir infinits termes, en el nostre cas s'ha calculat els primers 1000.
 def funcio_analitica_en_t(t,x_list,T_c):
     T_list = []
     for x in x_list:
@@ -13,7 +15,7 @@ def funcio_analitica_en_t(t,x_list,T_c):
         T_list.append(T_f)
     return T_list
 
-
+# Definim la funció que calcula la temperatura per a un temps en funció de l'anterior, pel metode d'Euler explicit
 def temperatura_en_un_delta_t_euler_explicit(T_c, T_i, gamma, ene, delta_x):
     T_f = [0]*ene
     T_f[0] = T_f[ene-1] = T_c

@@ -3,6 +3,7 @@ import numpy as np
 from a_conversions import Valors
 from a_definicions import funcio_analitica_en_t
 
+# Definim els valors necessaris de Valors, la temperatura a t = 0 i les posicions normalitzades, i una llista on guardarem els errors
 val=Valors()
 T_c = val.T_extrem_adim
 T_zero = val.T_zero
@@ -11,7 +12,10 @@ delta_x = val.delta_x_adim
 llista_gamma = [1, 0.5]
 t_a = 0.025
 T_t = [T_c]*ene
+x = np.linspace(0,1,ene)
+errors_adim = []
 
+# Definim la matriu A del sistema a resoldre (AT = B)
 def mat_A(gamma):
     M = np.zeros((ene,ene))
     for i in range(1,ene-1):
@@ -20,10 +24,15 @@ def mat_A(gamma):
     A = np.identity(ene) + gamma*M
     return A
 
+# Definim el vector B per a la forma que té per al metode d'Euler implicit.
 def vect_B(gamma,T_ant):
     B = (gamma*delta_x**2)*np.ones(ene) + T_ant
     return B
 
+# Definim la funció que troba la temperatura a un temps, a apartir de la temperatura al temps anterior
+# Per a trobar-la, resolem el sistema per Gauss Siedel. Agafem com a aproximació inicial la temperatura al temps anterior i 
+# apliquem fins que l'error absolut màxim sigui menor a 10**(-10)
+# (s'ha vist que per aquest ordre, l'error es menypreable en comparació a els errors provocats pels propis metodes.)
 def temperatura_en_un_delta_t_imp(T_ant, gamma):
     T_i = T_ant
     A = mat_A(gamma)
@@ -38,16 +47,14 @@ def temperatura_en_un_delta_t_imp(T_ant, gamma):
         T_i = T_f
     return T_f
 
-
+# Apliquem la funció anterior fins a arribar al temps t_a.
 def temperatura_en_t_a_imp(t_a,T_t, gamma):
     n_passos = round(t_a/(gamma*delta_x**2))
     for i in range(n_passos):
         T_t = temperatura_en_un_delta_t_imp(T_t, gamma)
     return T_t
 
-
-x = np.linspace(0,1,ene)
-errors_adim = []
+# Per a cada gamma, fem una gràfica de comparació de la funció analitica i la aproximada.
 analitica_adim = funcio_analitica_en_t(t_a,x,T_c)
 analitica = [(f*T_zero - 273.15) for f in analitica_adim]
 
@@ -69,13 +76,12 @@ for gamma in llista_gamma:
     plt.ylabel('Temperatura (ºC)')
     plt.show()
 
+    # Calculem els errors absoluts i en fem una gràfica.
     errors_gamma_adim = []
     for i in range(ene):
         errors_gamma_adim.append(np.abs(numerica_adim[i]-analitica_adim[i]))
     errors_gamma = [error*T_zero for error in errors_gamma_adim]   
     errors_adim.append(errors_gamma_adim)
-
-   
 
     print(f'Error per a gamma = {gamma}')
     plt.plot(x*val.x_0, errors_gamma, color='black', linestyle='-')
@@ -86,6 +92,6 @@ for gamma in llista_gamma:
     plt.ylabel('Error absolut (ºC)')
     plt.show()
 
-
+# Guardem els errors adimensionals a un fitxer .npy per a usar-los a la comparació d'errors.
 np.save("errors_euler_implicit.npy", np.array(errors_adim))
 
