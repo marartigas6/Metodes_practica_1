@@ -54,7 +54,7 @@ linia1 = ax.axvline(0.375*x_0, color='grey', linewidth=2, label = 'canvi de zona
 linia2 = ax.axvline(0.635*x_0, color='grey', linewidth=2)
 llegenda = ax.legend(handles=[linia1], loc='upper right', framealpha=1)
 llegenda.set_zorder(10)
-titol = ax.set_title("Evolució de l'ablació fins al temps òptim")
+titol = ax.set_title("Evolució de la temperatura fins al temps òptim")
 
 # Definim la funció que assigna el color que li toca a cada linia segons la temperatura, per a cada instant de temps.
 sm = ScalarMappable(cmap = colors, norm = norma)
@@ -67,8 +67,11 @@ def actualitzar_linies(i):
 # Apliquem la funció actualitzar_linies en forma d'animació (a cada frame es mostra el següent conjunt de linies de colors).
 ani = FuncAnimation(figura, actualitzar_linies, frames = len(T_total_real), interval = 1, blit = True)
 ax.set_xlim(0,x_real[-1])
+ax.set_xlabel('Posició (m)')
 ax.set_ylim(0,1)
+ax.get_yaxis().set_visible(False)
+ax.ticklabel_format(axis = 'both', style='sci', scilimits=(0, 0))
 plt.show()
 
 # Guardem la animació a un arxiu .mp4
-# ani.save("solucio_animacio.gif", writer="pillow", fps=30, dpi=200)
+ani.save("solucio_animacio.gif", writer="pillow", fps=30, dpi=200)
