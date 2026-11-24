@@ -1,17 +1,21 @@
-Instruccions per a usar el repositori:
+# Instruccions per a usar el repositori
 
-- Paquets necessaris:
-Per a usar els codis és necessari tenir instalat numpy i matplotlib.pyplot. Si es vol compilar el codi que fa la animació, es necessita també matplotlib.cm i matplotlib.animation.
+## Paquets necessaris
 
-- Arxius previs:
-Els arxius previs (amb el index 'a') contenen classes i funcions que s'usen a varis dels arxius posteriors. 
+Per a usar els codis és necessari tenir instal·lats `numpy` i `matplotlib` (`matplotlib.pyplot`). Si es vol executar el codi que fa l'animació, també es fan servir `matplotlib.cm` i `matplotlib.animation`, que ja venen amb `matplotlib`.
 
-- Dades:
-L'arxius c_errors fan servir dades dels arxius 'b'. L'arxiu d_resolucio_problema fa servir una dada de l'arxiu c_errors. Aquestes dades estàn guardades a fitxers tipus .npy. Com els document ja estan a la carpeta, les linies de codi que generen aquests fitxers estan comentades.
+## Arxius previs
 
-- Obtenció de gràfiques:
- En compilar algún arxiu 'b' o 'c', la terminal diu l'error de cada gamma, es mostra en pantalla les gràfiques mostrades a l'informe i s'indica a quin metode i gamma fan refència a la terminal.
+Els arxius previs (amb l'índex `a`) contenen classes i funcions que s'usen a diversos dels arxius posteriors.
 
-- Animació:
-En compilar l'arxiu d_animacio, es mostra en pantalla l'animació. També es guarda com a arxiu .gif. Com l'animació ja està a la carpeta, la linia de codi que la guarda està comentada.
+## Dades
 
+Els arxius `c_errors` fan servir dades dels arxius `b`. L'arxiu `d_resolucio_problema` fa servir una dada de l'arxiu `c_errors`. Aquestes dades estan guardades en fitxers de tipus `.npy`. Com que els documents ja són a la carpeta, les línies de codi que generen aquests fitxers estan comentades.
+
+## Obtenció de gràfiques
+
+En executar algun arxiu `b` o `c`, la terminal mostra l'error de cada gamma, es mostren en pantalla les gràfiques de l'informe i s'indica a la terminal a quin mètode i gamma fan referència.
+
+## Animació
+
+En executar l'arxiu `d_animacio`, es mostra en pantalla l'animació. També es guarda com a arxiu `.gif`. Com que l'animació ja és a la carpeta, la línia de codi que la guarda està comentada.

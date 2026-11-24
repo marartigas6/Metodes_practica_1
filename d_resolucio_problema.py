@@ -78,3 +78,6 @@ delta_t = val.delta_t_adim_bo*x_0**2/alpha
 
 # Mostrem la solució final
 print(f'Hem de fer servir el làser durant {t_real:.2f} \u00b1 {delta_t:.2f} segons.')
+
+# Calculem l'error màxim
+print(" Errors màxims de la solució: ",np.max(error_sol))
