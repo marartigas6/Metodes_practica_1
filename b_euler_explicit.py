@@ -18,19 +18,23 @@ errors_adim = []
 # Apliquem la funció temperatura_en_un_delta_t_euler_explicit de definicions fins a arribar al temps t_a.
 def temperatura_en_t_a_exp(t_a,T_t, gamma):
     n_passos = round(t_a/(gamma*delta_x**2))
-    for i in range(n_passos):
+    for _ in range(n_passos):
         T_t = temperatura_en_un_delta_t_euler_explicit(T_c, T_t, gamma, ene, delta_x)
     return T_t
 
-# Per a cada gamma, fem una gràfica de comparació de la funció analitica i la aproximada.
-analitica_adim = funcio_analitica_en_t(t_a,x,T_c)
-analitica = [(f*T_zero - 273.15) for f in analitica_adim]
 
 for gamma in llista_gamma:
+    n_passos = round(t_a/(gamma*delta_x**2))
+    t_a_modificada = n_passos*(gamma*delta_x**2)
+    print(f' Temps t_a per a aquesta gamma: {t_a_modificada:.5f}')
+
+    analitica_adim = funcio_analitica_en_t(t_a_modificada,x,T_c)
+    analitica = [(f*T_zero - 273.15) for f in analitica_adim]
+
     dt_adim = gamma*delta_x**2
     print("Gamma=",gamma, ": dx (dimensions) =",delta_x*val.x_0, ", dt (dimensions) =",dt_adim*val.t_0)
 
-    numerica_adim = temperatura_en_t_a_exp(t_a,T_t,gamma)
+    numerica_adim = temperatura_en_t_a_exp(t_a_modificada,T_t,gamma)
     numerica = [(T*T_zero - 273.15) for T in numerica_adim]
 
     
