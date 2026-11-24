@@ -7,8 +7,11 @@ from a_definicions import funcio_analitica_en_t, temperatura_en_un_delta_t_euler
 val=Valors()
 T_c = val.T_extrem_adim
 T_zero = val.T_zero
+x_0 = val.x_0
+t_0 = val.t_0
 ene = val.ene
 delta_x = val.delta_x_adim
+
 llista_gamma = [0.51, 0.49, 0.25]
 t_a = 0.025
 T_t = [T_c]*ene
@@ -27,7 +30,8 @@ for gamma in llista_gamma:
     #Calculem el temps més proper a t_a = 0,025, que és divisible entre delta_t (ho fem només aqui perquè per gamma = 0,51 i 0,49, t_a no és divisible entre delta_t)
     n_passos = round(t_a/(gamma*delta_x**2))
     t_a_modificada = n_passos*(gamma*delta_x**2)
-    print(f'Temps t_a per a aquesta gamma: {t_a_modificada:.5f}')
+    t_a_modificada_dim = t_a_modificada*t_0
+    print(f'Temps t_a per a aquesta gamma: {t_a_modificada_dim:.2f}s. ({t_a_modificada:.5f} adimensional)')
 
     # Per a cada gamma, fem una gràfica de comparació de la funció analitica i la aproximada.
     analitica_adim = funcio_analitica_en_t(t_a_modificada,x,T_c)
