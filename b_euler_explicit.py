@@ -24,10 +24,12 @@ def temperatura_en_t_a_exp(t_a,T_t, gamma):
 
 
 for gamma in llista_gamma:
+    #Calculem el temps més proper a t_a = 0,025, que és divisible entre delta_t (ho fem només aqui perquè per gamma = 0,51 i 0,49, t_a no és divisible entre delta_t)
     n_passos = round(t_a/(gamma*delta_x**2))
     t_a_modificada = n_passos*(gamma*delta_x**2)
-    print(f' Temps t_a per a aquesta gamma: {t_a_modificada:.5f}')
+    print(f'Temps t_a per a aquesta gamma: {t_a_modificada:.5f}')
 
+    # Per a cada gamma, fem una gràfica de comparació de la funció analitica i la aproximada.
     analitica_adim = funcio_analitica_en_t(t_a_modificada,x,T_c)
     analitica = [(f*T_zero - 273.15) for f in analitica_adim]
 
