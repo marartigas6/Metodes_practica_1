@@ -63,6 +63,6 @@ for gamma in llista_gamma:
         plt.show()
 
 # Guardem els errors adimensionals a un fitxer .npy per a usar-los a la comparació d'errors.
-np.save("errors_euler_explicit.npy", np.array(errors_adim))
+# np.save("errors_euler_explicit.npy", np.array(errors_adim))
 
 

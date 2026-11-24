@@ -36,7 +36,7 @@ plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
 plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
 plt.legend(frameon = True)
 plt.xlabel('Posició (adimensional)')
-plt.ylabel('Temperatura (adimensional)')
+plt.ylabel('Error absolut (adimensional)')
 plt.show()
 
 # Fem una gràfica de comparació dels errors del mètode de Crank Nicolson per a cada gamma.
@@ -48,7 +48,7 @@ plt.tick_params(axis ='both', direction = 'in', top = True, right = True)
 plt.ticklabel_format(axis = 'x', style='sci', scilimits=(0, 0))
 plt.legend(frameon = True)
 plt.xlabel('Posició (adimensional)')
-plt.ylabel('Temperatura (adimensional)')
+plt.ylabel('Error absolut (adimensional)')
 plt.show()
 
 # Fem una gràfica de comparació dels errors de tots els mètodes i gammes. 
